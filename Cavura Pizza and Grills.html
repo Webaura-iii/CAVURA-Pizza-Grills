@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cavura Pizza & Grills | Late-Night Bites in Bhiwandi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#121212',
+                        cardBg: '#1A1A1A',
+                        cardBorder: '#2A2A2A',
+                        amberAccent: '#F59E0B',
+                        crimsonAccent: '#DC2626',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow-amber': '0 0 25px -5px rgba(245, 158, 11, 0.3)',
+                        'glow-crimson': '0 0 25px -5px rgba(220, 38, 38, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fairy-light {
+            box-shadow: 0 0 12px 3px rgba(245, 158, 11, 0.8);
+        }
+        .bg-mesh {
+            background-color: #121212;
+            background-image: radial-gradient(at 0% 0%, rgba(220, 38, 38, 0.15) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.1) 0px, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-dark text-white font-sans antialiased selection:bg-amberAccent selection:text-black">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-crimsonAccent via-amber-600 to-crimsonAccent text-white text-xs md:text-sm font-semibold py-2 px-4 text-center flex items-center justify-center gap-2">
+        <i data-lucide="moon" class="w-4 h-4 animate-pulse"></i>
+        <span>Craving Late Night Bites? We're open daily until 1:00 AM!</span>
+        <span class="hidden sm:inline-block bg-black/20 px-2 py-0.5 rounded text-[11px] uppercase tracking-wider ml-2">Dine-in & Delivery</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-dark/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <!-- <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amberAccent to-crimsonAccent flex items-center justify-center font-heading font-extrabold text-black text-xl shadow-glow-amber group-hover:scale-105 transition-transform">
+                        C
+                    </div> -->
+                    <div>
+                        <span class="font-heading font-bold text-xl sm:text-2xl tracking-tight block leading-none">CAVURA</span>
+                        <span class="text-[10px] tracking-widest text-amberAccent font-bold uppercase block mt-1">Pizza & Grills</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-gray-300">
+                    <a href="#menu" class="hover:text-amberAccent transition-colors">Menu Highlights</a>
+                    <a href="#ambience" class="hover:text-amberAccent transition-colors">Patio & Vibe</a>
+                    <a href="#reviews" class="hover:text-amberAccent transition-colors">Reviews</a>
+                    <a href="#location" class="hover:text-amberAccent transition-colors">Location & Hours</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="hidden sm:flex items-center gap-4">
+                    <a href="tel:09860506934" class="p-2.5 rounded-xl border border-white/10 hover:border-amberAccent text-gray-300 hover:text-amberAccent transition-all flex items-center gap-2 text-sm font-semibold">
+                        <i data-lucide="phone" class="w-4 h-4 text-amberAccent"></i>
+                        <span>098605 06934</span>
+                    </a>
+                    <a href="#menu" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amberAccent to-amber-600 text-black font-bold text-sm shadow-glow-amber hover:brightness-110 active:scale-95 transition-all">
+                        Order Online
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button id="menu-btn" class="md:hidden p-2 text-gray-300 hover:text-white focus:outline-none" aria-label="Toggle Menu">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cardBg border-b border-cardBorder px-4 pt-3 pb-6 space-y-3">
+            <a href="#menu" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-amberAccent">Menu Highlights</a>
+            <a href="#ambience" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-amberAccent">Patio & Vibe</a>
+            <a href="#reviews" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-amberAccent">Reviews</a>
+            <a href="#location" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-amberAccent">Location & Hours</a>
+            <div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+                <a href="tel:09860506934" class="w-full py-3 rounded-xl border border-white/10 flex items-center justify-center gap-2 text-amberAccent font-semibold">
+                    <i data-lucide="phone" class="w-4 h-4"></i> Call 098605 06934
+                </a>
+                <a href="#menu" class="w-full py-3 rounded-xl bg-gradient-to-r from-amberAccent to-amber-600 text-black text-center font-bold shadow-glow-amber">
+                    Order Online
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-mesh pt-12 pb-20 md:py-28 overflow-hidden">
+        <!-- Decorative Ambient Fairy Lights String -->
+        <div class="absolute top-4 left-0 right-0 flex justify-between px-8 opacity-60 pointer-events-none">
+            <div class="w-2.5 h-2.5 rounded-full bg-amber-300 fairy-light animate-pulse"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-amber-400 fairy-light animate-pulse delay-100"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-amber-300 fairy-light animate-pulse delay-200"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-amber-500 fairy-light animate-pulse delay-300"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-amber-300 fairy-light animate-pulse delay-150"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Column Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    
+                    <!-- Rating Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+                        <div class="flex items-center text-amberAccent">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <span class="font-bold text-sm ml-1 text-white">4.3</span>
+                        </div>
+                        <span class="text-xs text-gray-400">(311+ Google Reviews)</span>
+                        <span class="w-1 h-1 rounded-full bg-gray-500"></span>
+                        <span class="text-xs text-amberAccent font-medium">Bhiwandi's #1 Hangout</span>
+                    </div>
+
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
+                        Hot Pizzas, Sizzling Grills & <span class="bg-gradient-to-r from-amberAccent via-orange-400 to-crimsonAccent bg-clip-text text-transparent">Late-Night Bites</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Bhiwandi's favorite outdoor hangout spot for fresh cheese-burst pizzas, loaded sandwiches, spicy starters, and decadent desserts. Open every day until <strong>1:00 AM</strong>.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-crimsonAccent to-red-700 text-white font-bold text-base shadow-glow-crimson hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            <span>Order Online Now</span>
+                        </a>
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-cardBg border border-white/15 text-white hover:border-amberAccent hover:text-amberAccent font-bold text-base transition-all flex items-center justify-center gap-2">
+                            <span>Explore Menu</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Micro Highlights -->
+                    <div class="pt-6 grid grid-cols-3 gap-2 sm:gap-4 border-t border-white/10 text-center lg:text-left">
+                        <div class="flex flex-col lg:flex-row items-center gap-2">
+                            <i data-lucide="clock" class="w-5 h-5 text-amberAccent"></i>
+                            <div>
+                                <p class="text-xs text-gray-400">Hours</p>
+                                <p class="text-xs sm:text-sm font-semibold">Till 1:00 AM</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col lg:flex-row items-center gap-2">
+                            <i data-lucide="indian-rupee" class="w-5 h-5 text-amberAccent"></i>
+                            <div>
+                                <p class="text-xs text-gray-400">Average Price</p>
+                                <p class="text-xs sm:text-sm font-semibold">₹200 - ₹400</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col lg:flex-row items-center gap-2">
+                            <i data-lucide="tree-pine" class="w-5 h-5 text-amberAccent"></i>
+                            <div>
+                                <p class="text-xs text-gray-400">Patio Vibe</p>
+                                <p class="text-xs sm:text-sm font-semibold">Outdoor Seating</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column Visual Card Stack -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        
+                        <!-- Main Hero Image Frame -->
+                        <div class="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-cardBg group">
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80" alt="Hot Cheese Pizza" class="w-full h-[380px] sm:h-[440px] object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent"></div>
+                            
+                            <!-- Floating Tag on Image -->
+                            <div class="absolute bottom-4 left-4 right-4 bg-cardBg/90 backdrop-blur-md p-4 rounded-xl border border-white/10 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-amberAccent uppercase tracking-wider">Chef's Bestseller</span>
+                                    <h3 class="font-heading font-bold text-base text-white">Butter Chicken Cheese Burst</h3>
+                                </div>
+                                <span class="font-bold text-lg text-amberAccent">₹320</span>
+                            </div>
+                        </div>
+
+                        <!-- Floating Accent Card -->
+                        <div class="absolute -top-6 -right-4 sm:-right-6 bg-cardBg/95 backdrop-blur-md p-3.5 rounded-2xl border border-white/10 shadow-xl hidden sm:flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amberAccent flex items-center justify-center">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Ambiance</p>
+                                <p class="text-xs font-bold text-white">Fairy Light Garden</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Filterable Menu Section -->
+    <section id="menu" class="py-20 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-amberAccent">Satisfy Your Craving</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white">Popular Menu Highlights</h2>
+                <p class="text-gray-400 text-sm sm:text-base">Freshly baked pizzas, sizzling appetizers, and mouthwatering desserts crafted for perfection.</p>
+            </div>
+
+            <!-- Dietary Badges / Filter Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
+                <button class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-amberAccent text-black transition-all" data-filter="all">All Items</button>
+                <button class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-cardBg border border-white/10 text-gray-300 hover:border-amberAccent transition-all" data-filter="pizzas">Signature Pizzas</button>
+                <button class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-cardBg border border-white/10 text-gray-300 hover:border-amberAccent transition-all" data-filter="sides">Sides & Starters</button>
+                <button class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-cardBg border border-white/10 text-gray-300 hover:border-amberAccent transition-all" data-filter="sandwiches">Sandwiches</button>
+                <button class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-cardBg border border-white/10 text-gray-300 hover:border-amberAccent transition-all" data-filter="desserts">Desserts & Drinks</button>
+            </div>
+
+            <!-- Food Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="menu-grid">
+                
+                <!-- Item 1 -->
+                <div class="menu-card bg-cardBg rounded-2xl border border-cardBorder overflow-hidden hover:border-amberAccent/50 transition-all duration-300 group flex flex-col justify-between" data-category="pizzas">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="Butter Chicken Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-crimsonAccent text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Late-Night Pick</span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading font-bold text-lg text-white">Butter Chicken Cheese Burst</h3>
+                                <span class="font-bold text-amberAccent">₹320</span>
+                            </div>
+                            <p class="text-xs text-gray-400 line-clamp-2">Creamy butter chicken gravy, mozzarella cheese burst crust & topped with fresh cilantro.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="openOrderModal('Butter Chicken Cheese Burst', '₹320')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-amberAccent hover:text-black text-amberAccent border border-amberAccent/30 font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Quick Order
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-card bg-cardBg rounded-2xl border border-cardBorder overflow-hidden hover:border-amberAccent/50 transition-all duration-300 group flex flex-col justify-between" data-category="pizzas">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=600&q=80" alt="Hot Chicken Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading font-bold text-lg text-white">Hot Chicken Pizza</h3>
+                                <span class="font-bold text-amberAccent">₹280</span>
+                            </div>
+                            <p class="text-xs text-gray-400 line-clamp-2">Spicy grilled chicken chunks, jalapeños, red paprika, and extra gooey mozzarella.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="openOrderModal('Hot Chicken Pizza', '₹280')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-amberAccent hover:text-black text-amberAccent border border-amberAccent/30 font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Quick Order
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-card bg-cardBg rounded-2xl border border-cardBorder overflow-hidden hover:border-amberAccent/50 transition-all duration-300 group flex flex-col justify-between" data-category="pizzas">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80" alt="Corn Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Veg</span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading font-bold text-lg text-white">Golden Corn Pizza</h3>
+                                <span class="font-bold text-amberAccent">₹210</span>
+                            </div>
+                            <p class="text-xs text-gray-400 line-clamp-2">Sweet golden corn, herbs, and liquid cheese sauce layered over crisp baked crust.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="openOrderModal('Golden Corn Pizza', '₹210')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-amberAccent hover:text-black text-amberAccent border border-amberAccent/30 font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Quick Order
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="menu-card bg-cardBg rounded-2xl border border-cardBorder overflow-hidden hover:border-amberAccent/50 transition-all duration-300 group flex flex-col justify-between" data-category="sides">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=600&q=80" alt="Peri Peri Fries" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading font-bold text-lg text-white">Peri Peri Fries</h3>
+                                <span class="font-bold text-amberAccent">₹140</span>
+                            </div>
+                            <p class="text-xs text-gray-400 line-clamp-2">Crispy french fries tossed in fiery African peri-peri spice seasoning blend.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="openOrderModal('Peri Peri Fries', '₹140')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-amberAccent hover:text-black text-amberAccent border border-amberAccent/30 font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Quick Order
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="menu-card bg-cardBg rounded-2xl border border-cardBorder overflow-hidden hover:border-amberAccent/50 transition-all duration-300 group flex flex-col justify-between" data-category="sides">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="Cheesy Garlic Bread" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Veg</span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading font-bold text-lg text-white">Cheese Chilli Garlic Bread</h3>
+                                <span class="font-bold text-amberAccent">₹160</span>
+                            </div>
+                            <p class="text-xs text-gray-400 line-clamp-2">Freshly toasted artisan baguette loaded with garlic butter, green chillies, and melted cheese.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="openOrderModal('Cheese Chilli Garlic Bread', '₹160')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-amberAccent hover:text-black text-amberAccent border border-amberAccent/30 font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Quick Order
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="menu-card bg-cardBg rounded-2xl border border-cardBorder overflow-hidden hover:border-amberAccent/50 transition-all duration-300 group flex flex-col justify-between" data-category="sandwiches">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" alt="Corn Cheese Sandwich" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading font-bold text-lg text-white">Corn Cheese Sandwich</h3>
+                                <span class="font-bold text-amberAccent">₹150</span>
+                            </div>
+                            <p class="text-xs text-gray-400 line-clamp-2">Double-decker grilled bread stuffed with sweet corn, capsicum, and blended cheese.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="openOrderModal('Corn Cheese Sandwich', '₹150')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-amberAccent hover:text-black text-amberAccent border border-amberAccent/30 font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Quick Order
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="menu-card bg-cardBg rounded-2xl border border-cardBorder overflow-hidden hover:border-amberAccent/50 transition-all duration-300 group flex flex-col justify-between" data-category="desserts">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" alt="Sizzling Brownie" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-amberAccent text-black text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Top Dessert</span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading font-bold text-lg text-white">Sizzling Brownie & Ice Cream</h3>
+                                <span class="font-bold text-amberAccent">₹190</span>
+                            </div>
+                            <p class="text-xs text-gray-400 line-clamp-2">Hot chocolate brownie served on a sizzling sizzler plate with vanilla scoop and fudge sauce.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="openOrderModal('Sizzling Brownie & Ice Cream', '₹190')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-amberAccent hover:text-black text-amberAccent border border-amberAccent/30 font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Quick Order
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="menu-card bg-cardBg rounded-2xl border border-cardBorder overflow-hidden hover:border-amberAccent/50 transition-all duration-300 group flex flex-col justify-between" data-category="desserts">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" alt="Mint Mojito" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading font-bold text-lg text-white">Refreshing Mint Mojito</h3>
+                                <span class="font-bold text-amberAccent">₹120</span>
+                            </div>
+                            <p class="text-xs text-gray-400 line-clamp-2">Chilled crushed mint, fresh lime juice, soda, and sweet cane syrup.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="openOrderModal('Refreshing Mint Mojito', '₹120')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-amberAccent hover:text-black text-amberAccent border border-amberAccent/30 font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Quick Order
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Ambience & Features Section -->
+    <section id="ambience" class="py-20 bg-cardBg/50 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Narrative -->
+                <div class="space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amberAccent">Outdoor Fairy Light Patio</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white leading-tight">
+                        The Perfect Late-Night Hangout Spot in Bhiwandi
+                    </h2>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                        Whether you are catching up with university friends, bringing your family for a cozy dinner, or satisfying a 12:00 AM pizza craving, Cavura offers a warm outdoor garden setup with moody wood accents and glowing fairy lights.
+                    </p>
+
+                    <!-- Feature Grid Cards -->
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-xl bg-cardBg border border-cardBorder flex items-start gap-3">
+                            <div class="p-2.5 rounded-lg bg-amber-500/10 text-amberAccent">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Outdoor Garden Patio</h4>
+                                <p class="text-xs text-gray-400 mt-1">Cozy aesthetic seating bathed in ambient lights.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-cardBg border border-cardBorder flex items-start gap-3">
+                            <div class="p-2.5 rounded-lg bg-crimsonAccent/10 text-crimsonAccent">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Group & Student Friendly</h4>
+                                <p class="text-xs text-gray-400 mt-1">Spacious tables ideal for celebrations and hangouts.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-cardBg border border-cardBorder flex items-start gap-3">
+                            <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+                                <i data-lucide="car" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Free On-Site Parking</h4>
+                                <p class="text-xs text-gray-400 mt-1">Hassle-free parking lot & street parking available.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-cardBg border border-cardBorder flex items-start gap-3">
+                            <div class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400">
+                                <i data-lucide="smartphone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Digital Payments Accepted</h4>
+                                <p class="text-xs text-gray-400 mt-1">Quick checkout via Google Pay, UPI, and cards.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Restaurant Ambience" class="rounded-2xl object-cover h-64 w-full border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" alt="Dining Table" class="rounded-2xl object-cover h-64 w-full border border-white/10 mt-6">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / Reviews Section -->
+    <section id="reviews" class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto space-y-3 mb-14">
+                <div class="inline-flex items-center gap-1.5 text-amberAccent">
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star-half" class="w-5 h-5 fill-current"></i>
+                </div>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white">Loved By 311+ Foodies</h2>
+                <p class="text-gray-400 text-sm">Here is what our guests say on Google Reviews about our taste, late-night service, and vibe.</p>
+            </div>
+
+            <!-- Review Cards Grid -->
+            <div class="grid md:grid-cols-3 gap-6">
+                
+                <!-- Review 1 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex text-amberAccent gap-1">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed italic">"Best place in Bhiwandi for midnight cravings! The Butter Chicken Cheese Burst pizza is absolutely loaded with cheese and flavor. Great outdoor atmosphere."</p>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-r from-amberAccent to-crimsonAccent text-black font-bold flex items-center justify-center text-xs">
+                            AR
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">Aamir Raza</h4>
+                            <p class="text-[10px] text-gray-500">Local Guide • Google Review</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex text-amberAccent gap-1">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed italic">"The fairy lights outdoor seating gives super cozy vibes. Perfect for college groups. Their Peri Peri Fries and Mint Mojitos are a must-try!"</p>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-r from-amberAccent to-crimsonAccent text-black font-bold flex items-center justify-center text-xs">
+                            SK
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">Sana Khan</h4>
+                            <p class="text-[10px] text-gray-500">Student • Google Review</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex text-amberAccent gap-1">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed italic">"Super quick service even late at night. The staff is friendly and there’s plenty of free parking space for cars and bikes. 5/5 stars!"</p>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-r from-amberAccent to-crimsonAccent text-black font-bold flex items-center justify-center text-xs">
+                            ZP
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">Zaid Patel</h4>
+                            <p class="text-[10px] text-gray-500">Regular Customer • Google Review</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Location Section -->
+    <footer id="location" class="bg-cardBg border-t border-white/10 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Column 1: Info & Brand -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <!-- <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amberAccent to-crimsonAccent flex items-center justify-center font-heading font-extrabold text-black text-xl">
+                            C
+                        </div> -->
+                        <div>
+                            <span class="font-heading font-bold text-2xl tracking-tight block text-white leading-none">CAVURA</span>
+                            <span class="text-[10px] tracking-widest text-amberAccent font-bold uppercase block mt-1">Pizza & Grills</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+                        केवुरा पिज्जा & ग्रिल्स — Bhiwandi’s top casual outdoor restaurant for hot pizzas, appetizers, and late-night food cravings.
+                    </p>
+
+                    <div class="pt-2 flex gap-4">
+                        <a href="tel:09860506934" class="p-3 rounded-xl bg-white/5 hover:bg-amberAccent hover:text-black text-white transition-all">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://maps.google.com/?q=837F+QG+Bhiwandi,+Maharashtra" target="_blank" class="p-3 rounded-xl bg-white/5 hover:bg-amberAccent hover:text-black text-white transition-all">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Hours & Services -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h3 class="font-heading font-bold text-white text-base">Operating Hours & Services</h3>
+                    <ul class="space-y-2 text-xs text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-amberAccent"></i>
+                            <span>Monday – Sunday: <strong>Open till 1:00 AM</strong></span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Dine-In & Outdoor Seating</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Takeaway & No-Contact Delivery</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Free On-Site & Street Parking</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Direct Address & Map Link -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h3 class="font-heading font-bold text-white text-base">Visit Us</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        658, Nashik Rd, Millat Nagar, Avachit Pada, Bhiwandi, Maharashtra 421302
+                    </p>
+                    <p class="text-xs text-amberAccent font-mono">Plus Code: 837F+QG Bhiwandi</p>
+                    
+                    <a href="https://maps.google.com/?q=658,+Nashik+Rd,+Millat+Nagar,+Avachit+Pada,+Bhiwandi,+Maharashtra+421302" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-amberAccent text-xs text-amberAccent font-bold transition-all mt-2">
+                        <i data-lucide="navigation" class="w-4 h-4"></i> Open in Google Maps
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4 text-center sm:text-left">
+                <p>&copy; 2026 Cavura Pizza & Grills. All rights reserved.</p>
+                <p>Designed for High-Converting Late Night Cravings.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Interactive Quick-Order Modal -->
+    <div id="orderModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-cardBg border border-cardBorder rounded-2xl p-6 max-w-md w-full space-y-5 relative">
+            <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div>
+                <span class="text-xs font-bold text-amberAccent uppercase tracking-widest">Instant Order Request</span>
+                <h3 id="modalItemTitle" class="font-heading text-xl font-bold text-white mt-1">Item Name</h3>
+                <p id="modalItemPrice" class="text-sm font-bold text-amberAccent mt-0.5">₹0</p>
+            </div>
+
+            <form onsubmit="handleOrderSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Your Name</label>
+                    <input type="text" required placeholder="e.g. Rahul Sharma" class="w-full bg-dark border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amberAccent">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Phone Number</label>
+                    <input type="tel" required placeholder="e.g. 098605 06934" class="w-full bg-dark border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amberAccent">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Order Type</label>
+                    <select class="w-full bg-dark border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amberAccent">
+                        <option>Dine-In</option>
+                        <option>Takeaway</option>
+                        <option>Delivery</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amberAccent to-amber-600 text-black font-bold text-sm shadow-glow-amber">
+                    Confirm Order Call
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts for Icons, Mobile Drawer & Menu Filter -->
+    <script>
+        // Render Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Interactive Menu Filtering Tab Logic
+        const tabs = document.querySelectorAll('.menu-tab');
+        const cards = document.querySelectorAll('.menu-card');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('bg-amberAccent', 'text-black');
+                    t.classList.add('bg-cardBg', 'border', 'border-white/10', 'text-gray-300');
+                });
+
+                tab.classList.remove('bg-cardBg', 'border', 'border-white/10', 'text-gray-300');
+                tab.classList.add('bg-amberAccent', 'text-black');
+
+                const filter = tab.getAttribute('data-filter');
+
+                cards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Quick Order Modal Functions
+        function openOrderModal(itemName, itemPrice) {
+            document.getElementById('modalItemTitle').innerText = itemName;
+            document.getElementById('modalItemPrice').innerText = itemPrice;
+            document.getElementById('orderModal').classList.remove('hidden');
+            document.getElementById('orderModal').classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+            document.getElementById('orderModal').classList.remove('flex');
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            alert('Thank you! Redirecting to call Cavura Pizza & Grills at 098605 06934 to finalize your order.');
+            closeOrderModal();
+            window.location.href = 'tel:09860506934';
+        }
+    </script>
+</body>
+</html>
